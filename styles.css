@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #101114;
+  --panel: #181a20;
+  --panel-2: #1d2027;
+  --line: #2b2e37;
+  --text: #f4f4f5;
+  --muted: #9296a2;
+  --orange: #ff754d;
+  --red: #ff4d5d;
+  --green: #78d6a0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -15%, #29212a 0, var(--bg) 48%);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.shell { width: min(100% - 40px, 1020px); margin: 0 auto; padding: 54px 0 30px; }
+.hero { text-align: center; }
+.eyebrow, .mini-label, .milestone-label, .daily-tag, footer span {
+  letter-spacing: .13em; font-size: 10px; font-weight: 800;
+}
+.eyebrow { color: #c6c0c5; display: inline-flex; align-items: center; gap: 9px; }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px #ff754d; }
+h1 { font: 700 clamp(38px, 7vw, 68px)/1.04 'Space Grotesk', sans-serif; letter-spacing: -.055em; margin: 23px 0 10px; }
+h1 span { color: var(--orange); }
+.subhead { margin: 0; color: var(--muted); font-size: 15px; }
+.countdown-panel {
+  margin: 34px auto 0; padding: 28px 32px; max-width: 780px; text-align: left;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center;
+  background: linear-gradient(135deg, #202128, #181a20); border: 1px solid #34313a;
+  border-radius: 18px; box-shadow: 0 18px 60px #0003;
+}
+.mini-label { color: var(--muted); }
+.countdown { font: 700 clamp(42px, 6vw, 60px)/1.1 'Space Grotesk', sans-serif; margin-top: 10px; letter-spacing: -.06em; }
+.countdown small { font: 700 13px 'DM Sans', sans-serif; letter-spacing: .08em; color: var(--orange); margin-left: 5px; }
+.countdown-caption { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.progress-heading, .progress-foot { display: flex; justify-content: space-between; gap: 10px; }
+.progress-heading { color: var(--muted); font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+.progress-heading strong { color: var(--orange); font-size: 12px; }
+.progress-track { height: 8px; background: #343640; border-radius: 99px; overflow: hidden; margin: 13px 0 10px; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff9a68, #ff604e); border-radius: inherit; transition: width .5s ease; }
+.progress-foot { color: #777b87; font-size: 10px; }
+.daily-card { max-width: 780px; margin: 18px auto 0; padding: 23px 28px 21px; background: #211d20; border: 1px solid #49302e; border-radius: 15px; }
+.daily-top { display: flex; align-items: center; gap: 9px; color: #d2a99c; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.sun-mark { color: var(--orange); font-size: 18px; }
+.daily-tag { margin-left: auto; color: #a98a80; font-size: 9px; }
+blockquote { font: 600 clamp(18px, 2.8vw, 24px)/1.4 'Space Grotesk', sans-serif; letter-spacing: -.025em; margin: 17px 0 10px; }
+#daily-attribution { color: #9c8c8d; margin: 0; font-size: 11px; }
+.details-section, .calendar-section { margin-top: 56px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 20px; }
+h2 { font: 600 25px 'Space Grotesk', sans-serif; letter-spacing: -.035em; margin: 6px 0 0; }
+.season-pill { border: 1px solid #49342e; color: var(--orange); border-radius: 99px; padding: 7px 11px; font-size: 9px; letter-spacing: .1em; font-weight: 800; white-space: nowrap; }
+.milestones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.milestone { display: flex; align-items: center; gap: 12px; padding: 17px 14px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; min-width: 0; }
+.milestone.deadline { border-color: #673a3e; background: linear-gradient(140deg, #281c22, #1b1a20); }
+.milestone-icon { color: var(--orange); font-size: 19px; }
+.milestone-label { display: block; color: var(--muted); font-size: 8px; white-space: nowrap; }
+.milestone strong { display: block; font-size: 12px; margin-top: 6px; line-height: 1.35; }
+.calendar-section { margin-top: 58px; }
+.calendar-heading { align-items: end; }
+.legend { display: flex; gap: 14px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #464954; }
+.legend-dot.passed { background: var(--red); }
+.legend-dot.today { background: var(--orange); box-shadow: 0 0 8px #ff754d88; }
+.calendar-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; align-items: start; }
+.month-card { padding: 17px; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; min-width: 0; }
+.month-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+.month-title h3 { margin: 0; font: 600 16px 'Space Grotesk', sans-serif; }
+.month-title span { color: var(--muted); font-size: 9px; letter-spacing: .1em; }
+.month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.weekday { color: #777b86; font-size: 8px; text-align: center; font-weight: 800; padding: 5px 0 8px; }
+.day { min-height: 45px; border-radius: 7px; background: #22252d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; }
+.day.empty { background: transparent; }
+.day-number { font-size: 12px; font-weight: 600; }
+.day-mark { font-size: 7px; line-height: 1; font-weight: 800; letter-spacing: .04em; color: var(--orange); min-height: 7px; }
+.day.passed { background: #3b2027; color: #ff8790; }
+.day.passed .day-number { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.day.passed .day-mark { color: #ff7a85; }
+.day.today { outline: 2px solid var(--orange); background: #39251f; color: #fff; }
+.day.today .day-mark { color: #ffb18d; }
+.day.deadline-day { border: 1px solid var(--orange); }
+.calendar-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; margin-top: 15px; }
+.red-swatch { width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+footer { text-align: center; padding: 46px 0 10px; }
+footer p { font: 600 18px 'Space Grotesk', sans-serif; margin: 0 0 9px; }
+footer span { color: #777b86; font-size: 8px; }
+@media (max-width: 760px) {
+  .shell { width: min(100% - 28px, 560px); padding-top: 34px; }
+  .countdown-panel { grid-template-columns: 1fr; gap: 23px; padding: 23px; }
+  .milestones { grid-template-columns: repeat(2, 1fr); }
+  .calendar-list { grid-template-columns: 1fr; }
+  .month-card { padding: 18px; }
+  .day { min-height: 48px; }
+  .calendar-heading { display: block; }
+  .legend { margin-top: 15px; }
+  .section-heading h2 { font-size: 22px; }
+}
+@media (max-width: 380px) {
+  .shell { width: calc(100% - 20px); }
+  .milestone { padding: 13px 10px; gap: 8px; }
+  .milestone-label { font-size: 7px; }
+  .milestone strong { font-size: 11px; }
+  .day { min-height: 41px; }
+  .daily-card { padding: 19px; }
+}

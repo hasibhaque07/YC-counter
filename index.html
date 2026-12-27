@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101114" />
+  <title>Road to YC — Spring 2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> THE ROAD TO Y COMBINATOR</div>
+      <h1>Build something <span>people need.</span></h1>
+      <p class="subhead">Spring 2027 · One focused day at a time.</p>
+
+      <section class="countdown-panel" aria-label="Application countdown">
+        <div class="countdown-copy">
+          <div class="mini-label">TIME UNTIL APPLICATION DEADLINE</div>
+          <div class="countdown" id="countdown">—</div>
+          <div class="countdown-caption" id="countdown-caption">Days remaining to submit your application</div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-heading"><span>YOUR RUNWAY</span><strong id="progress-label">—</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-foot"><span>Dec 27, 2026</span><span>Feb 22, 2027</span></div>
+        </div>
+      </section>
+    </header>
+
+    <section class="daily-card">
+      <div class="daily-top"><span class="sun-mark">✳</span><span id="today-label">TODAY'S REMINDER</span><span class="daily-tag">DAILY FOCUS</span></div>
+      <blockquote id="daily-quote">You don't need to predict the outcome. You need to do today's work.</blockquote>
+      <p id="daily-attribution">A reminder for the builder in you</p>
+    </section>
+
+    <section class="details-section">
+      <div class="section-heading">
+        <div><div class="mini-label">IMPORTANT DATES</div><h2>Know the milestones.</h2></div>
+        <span class="season-pill">SPRING 2027</span>
+      </div>
+      <div class="milestones">
+        <article class="milestone deadline">
+          <span class="milestone-icon">↗</span><div><span class="milestone-label">APPLICATION DEADLINE</span><strong>February 22, 2027</strong></div>
+        </article>
+        <article class="milestone">
+          <span class="milestone-icon">◎</span><div><span class="milestone-label">DECISIONS BY</span><strong>March 12, 2027</strong></div>
+        </article>
+        <article class="milestone">
+          <span class="milestone-icon">▦</span><div><span class="milestone-label">BATCH RUNS</span><strong>March – June 2027</strong></div>
+        </article>
+        <article class="milestone">
+          <span class="milestone-icon">✦</span><div><span class="milestone-label">DEMO DAY</span><strong>June 16, 2027</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading calendar-heading">
+        <div><div class="mini-label">THE DAILY COUNT</div><h2>Every day is a chance to make progress.</h2></div>
+        <div class="legend"><span><i class="legend-dot passed"></i> Passed</span><span><i class="legend-dot today"></i> Today</span><span><i class="legend-dot upcoming"></i> Ahead</span></div>
+      </div>
+      <div id="calendar" class="calendar-list"></div>
+      <div class="calendar-note"><span class="red-swatch"></span> A date turns red once it has passed. Keep showing up until the deadline.</div>
+    </section>
+
+    <footer>
+      <p>Make something useful. Talk to users. Learn. Repeat.</p>
+      <span>YOUR NEXT STEP IS MORE IMPORTANT THAN YOUR PERFECT PLAN.</span>
+    </footer>
+  </main>
+  <script>
+    // The calendar is anchored to December 27, 2026 and the February 22, 2027 deadline.
+    const START = new Date(2026, 11, 27);
+    const DEADLINE = new Date(2027, 1, 22);
+    const DAY = 86400000;
+
+    const messages = [
+      "You don't need to predict the outcome. You need to do today's work.",
+      "A useful product begins with one person's real problem.",
+      "Don't build to impress investors. Build because someone needs it.",
+      "Talk to a user today. Their reality is more valuable than your assumptions.",
+      "Your job is not to look like a founder. Your job is to solve something.",
+      "Small, consistent progress beats occasional heroic effort.",
+      "Make one thing noticeably better for one specific person.",
+      "The best application is evidence of work, not beautiful promises.",
+      "Find the pain. Understand it deeply. Then build the simplest fix.",
+      "A day spent learning from users is never a wasted day.",
+      "You are allowed to start small. You are not allowed to stop learning.",
+      "Make the product useful before you make the pitch impressive.",
+      "The world does not need another idea. It needs your useful execution.",
+      "Ask better questions. Listen without defending your assumptions.",
+      "Ship something. A real response beats a week of speculation.",
+      "Don't confuse being busy with making progress.",
+      "One delighted user is a stronger signal than a hundred polite compliments.",
+      "Build, share, observe, improve. Let reality guide the next step.",
+      "Your lack of certainty is not a reason to avoid taking action.",
+      "A clear problem is more powerful than a clever solution looking for one.",
+      "Choose the next task that brings you closer to a real user's problem.",
+      "Make something people would miss if it disappeared.",
+      "You cannot control the decision. You can control the quality of your work.",
+      "Be curious enough to discover that your first idea is wrong.",
+      "A founder's advantage is how quickly they learn and adapt.",
+      "Show your work before it feels perfect.",
+      "Every conversation can reveal a problem worth solving.",
+      "Don't chase validation. Earn trust by making someone's day easier.",
+      "Focus is saying no to distractions so the important work gets done.",
+      "A working prototype teaches more than another planning document.",
+      "If users don't care, get curious. Don't get defensive.",
+      "Make the smallest version that can deliver real value.",
+      "You don't need permission to make something useful.",
+      "A strong application tells the truth about what you've built and learned.",
+      "Keep the promises you make to users. Trust compounds.",
+      "Progress is often quiet: one insight, one fix, one more conversation.",
+      "Be ambitious about the problem and humble about your solution.",
+      "Don't wait for confidence. Let action create it.",
+      "The deadline is a date, not a verdict on your potential.",
+      "Spend less time imagining the pitch and more time improving the product.",
+      "A real user struggling with a real problem is your best teacher.",
+      "Make the product easier to understand, easier to use, and more valuable.",
+      "You can change the approach without abandoning the mission.",
+      "Do the uncomfortable work: ask, listen, launch, and learn.",
+      "The goal today is not perfection. It is measurable progress.",
+      "Build for the person who needs it, not for the person judging it.",
+      "A useful product creates its own story. Go create that story.",
+      "When something doesn't work, treat it as information.",
+      "Your future is shaped by the problems you choose to work on today.",
+      "Keep the loop tight: build a little, show it, learn, repeat.",
+      "Make the next version better because you listened.",
+      "You don't have to be extraordinary today. You have to be consistent.",
+      "Let evidence make you more confident than imagination ever could.",
+      "The best way to stand out is to do meaningful work unusually well.",
+      "If it helps one person today, learn how to help ten tomorrow.",
+      "You are not preparing to become a founder. You are practicing by building.",
+      "Finish the application with honesty, clarity, and proof of effort.",
+      "Whatever the result, the skills you build by solving real problems stay with you."
+    ];
+
+    const localToday = new Date();
+    const today = new Date(localToday.getFullYear(), localToday.getMonth(), localToday.getDate());
+    const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const dayIndex = Math.floor((today - START) / DAY);
+    const quoteIndex = Math.max(0, Math.min(messages.length - 1, dayIndex));
+    document.getElementById("daily-quote").textContent = messages[quoteIndex];
+    document.getElementById("today-label").textContent = today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }).toUpperCase();
+
+    const remaining = Math.ceil((DEADLINE - today) / DAY);
+    const elapsed = Math.max(0, Math.min(Math.floor((today - START) / DAY), Math.floor((DEADLINE - START) / DAY)));
+    const total = Math.round((DEADLINE - START) / DAY);
+    const countdown = document.getElementById("countdown");
+    const caption = document.getElementById("countdown-caption");
+    if (remaining > 0) {
+      countdown.innerHTML = `${remaining}<small> DAYS</small>`;
+      caption.textContent = "Days remaining to submit your application";
+    } else if (remaining === 0) {
+      countdown.innerHTML = `TODAY<small> IS THE DAY</small>`;
+      caption.textContent = "Application deadline — submit your best work.";
+    } else {
+      countdown.innerHTML = `0<small> DAYS LEFT</small>`;
+      caption.textContent = "The application deadline has passed. Keep building.";
+    }
+    document.getElementById("progress-label").textContent = `${Math.round((elapsed / total) * 100)}%`;
+    document.getElementById("progress-fill").style.width = `${(elapsed / total) * 100}%`;
+
+    const calendar = document.getElementById("calendar");
+    const months = [{ year: 2026, month: 11 }, { year: 2027, month: 0 }, { year: 2027, month: 1 }];
+    const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+    months.forEach(({ year, month }) => {
+      const first = new Date(year, month, 1);
+      const last = new Date(year, month + 1, 0);
+      const section = document.createElement("section");
+      section.className = "month-card";
+      const monthTitle = document.createElement("div");
+      monthTitle.className = "month-title";
+      monthTitle.innerHTML = `<h3>${first.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h3><span>${last.getDate()} DAYS</span>`;
+      section.appendChild(monthTitle);
+
+      const grid = document.createElement("div");
+      grid.className = "month-grid";
+      weekdays.forEach(w => {
+        const el = document.createElement("div");
+        el.className = "weekday";
+        el.textContent = w;
+        grid.appendChild(el);
+      });
+
+      for (let blank = 0; blank < first.getDay(); blank++) {
+        const empty = document.createElement("div");
+        empty.className = "day empty";
+        grid.appendChild(empty);
+      }
+
+      for (let date = 1; date <= last.getDate(); date++) {
+        const d = new Date(year, month, date);
+        if (d < START || d > DEADLINE) {
+          const empty = document.createElement("div");
+          empty.className = "day empty";
+          grid.appendChild(empty);
+          continue;
+        }
+        const el = document.createElement("div");
+        const isPassed = d < today;
+        const isToday = d.getTime() === today.getTime();
+        el.className = `day ${isPassed ? "passed" : ""} ${isToday ? "today" : ""}`;
+        const index = Math.floor((d - START) / DAY);
+        el.innerHTML = `<span class="day-number">${date}</span><span class="day-mark">${isPassed ? "✓" : isToday ? "TODAY" : ""}</span>`;
+        el.title = `${fmt(d)} — ${messages[index] || "Keep building something useful."}`;
+        if (d.getTime() === DEADLINE.getTime()) el.classList.add("deadline-day");
+        grid.appendChild(el);
+      }
+      section.appendChild(grid);
+      calendar.appendChild(section);
+    });
+  </script>
+</body>
+</html>
